@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Truth & Dare Spinner — The Ultimate Party Game</title>
+  <meta name="description" content="Smart Truth & Dare Spinner with online multiplayer, voice chat, camera sharing, and haptic feedback. Play with friends anywhere!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ========== SCREEN: HOME ========== -->
+    <section id="screen-home" class="screen active">
+      <div class="screen-inner center-col">
+        <h1 class="title-hero">Truth & Dare<br>Spinner</h1>
+        <p class="subtitle">The ultimate party game. Spin, dare, confess!</p>
+        <div class="btn-stack">
+          <button class="btn btn-primary" id="btn-online-mode">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+            Online Mode
+          </button>
+          <button class="btn btn-primary" id="btn-offline-mode">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+            Offline Mode
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCREEN: OFFLINE SETUP ========== -->
+    <section id="screen-offline-setup" class="screen">
+      <div class="screen-inner center-col">
+        <h1 class="title-lg">Offline Mode</h1>
+        <p class="subtitle">Play on one device</p>
+        <div class="player-count-section">
+          <span class="label-upper">NUMBER OF PLAYERS</span>
+          <div class="counter-row">
+            <button class="btn-counter" id="btn-minus">−</button>
+            <span class="counter-value" id="player-count">4</span>
+            <button class="btn-counter" id="btn-plus">+</button>
+          </div>
+          <span class="label-hint">3–12 players</span>
+        </div>
+        <div class="btn-stack">
+          <button class="btn btn-primary" id="btn-to-names">Start Game <span class="btn-arrow">→</span></button>
+          <button class="btn btn-outline" id="btn-offline-back">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCREEN: ENTER NAMES ========== -->
+    <section id="screen-names" class="screen">
+      <div class="screen-inner center-col">
+        <h1 class="title-lg">Enter Player Names</h1>
+        <p class="subtitle">Who's playing tonight?</p>
+        <div class="names-scroll" id="names-scroll">
+          <!-- Dynamic inputs injected by JS -->
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-outline flex-1" id="btn-names-back"><span class="btn-arrow">←</span> Back</button>
+          <button class="btn btn-primary flex-1" id="btn-start-game">Let's Go! <span class="btn-arrow">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCREEN: ONLINE MENU ========== -->
+    <section id="screen-online-menu" class="screen">
+      <div class="screen-inner center-col">
+        <h1 class="title-lg">Online Mode</h1>
+        <p class="subtitle">Play with friends anywhere</p>
+        <div class="btn-stack">
+          <button class="btn btn-primary" id="btn-create-game">
+            <span class="btn-icon-text">+</span> Create Game
+          </button>
+          <button class="btn btn-primary" id="btn-join-game">
+            <span class="btn-icon-text">→)</span> Join Game
+          </button>
+          <button class="btn btn-outline" id="btn-online-back"><span class="btn-arrow">←</span> Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCREEN: CREATE ROOM ========== -->
+    <section id="screen-create-room" class="screen">
+      <div class="screen-inner center-col">
+        <div id="create-step-name" class="step-container">
+          <h1 class="title-lg">Create Game</h1>
+          <p class="subtitle">Enter your name to host</p>
+          <input type="text" class="input-field" id="host-name-input" placeholder="Your name" maxlength="20" autocomplete="off">
+          <div class="btn-stack" style="margin-top:24px">
+            <button class="btn btn-primary" id="btn-create-room">Create Room</button>
+            <button class="btn btn-outline" id="btn-create-back"><span class="btn-arrow">←</span> Back</button>
+          </div>
+        </div>
+        <div id="create-step-lobby" class="step-container hidden">
+          <h1 class="title-lg">Your Room</h1>
+          <div class="room-code-display">
+            <span class="room-code" id="room-code-text">------</span>
+            <button class="btn btn-small" id="btn-copy-code">Copy Code</button>
+          </div>
+          <div class="lobby-players">
+            <span class="label-upper">PLAYERS JOINED</span>
+            <ul class="player-list" id="lobby-player-list">
+              <!-- Dynamic -->
+            </ul>
+          </div>
+          <div class="btn-stack">
+            <button class="btn btn-primary" id="btn-host-start" disabled>Waiting for players…</button>
+            <button class="btn btn-outline" id="btn-leave-room">Leave Room</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCREEN: JOIN ROOM ========== -->
+    <section id="screen-join-room" class="screen">
+      <div class="screen-inner center-col">
+        <div id="join-step-form" class="step-container">
+          <h1 class="title-lg">Join Game</h1>
+          <p class="subtitle">Enter the room code from your host</p>
+          <input type="text" class="input-field" id="join-code-input" placeholder="6-digit room code" maxlength="6" autocomplete="off" style="text-transform:uppercase;text-align:center;font-size:1.4rem;letter-spacing:0.3em">
+          <input type="text" class="input-field" id="join-name-input" placeholder="Your name" maxlength="20" autocomplete="off">
+          <div class="btn-stack" style="margin-top:24px">
+            <button class="btn btn-primary" id="btn-join-room">Join Room</button>
+            <button class="btn btn-outline" id="btn-join-back"><span class="btn-arrow">←</span> Back</button>
+          </div>
+        </div>
+        <div id="join-step-waiting" class="step-container hidden">
+          <h1 class="title-lg">Waiting…</h1>
+          <p class="subtitle">Waiting for host to start the game</p>
+          <div class="lobby-players">
+            <span class="label-upper">PLAYERS IN ROOM</span>
+            <ul class="player-list" id="join-player-list">
+              <!-- Dynamic -->
+            </ul>
+          </div>
+          <button class="btn btn-outline" id="btn-join-leave">Leave Room</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCREEN: GAME ========== -->
+    <section id="screen-game" class="screen">
+      <!-- Top controls bar -->
+      <div class="game-topbar">
+        <div class="topbar-left">
+          <button class="topbar-btn" id="btn-history" title="History">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>History</span>
+          </button>
+        </div>
+        <div class="topbar-right">
+          <button class="topbar-btn" id="btn-haptic" title="Haptic feedback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
+            <span id="haptic-label">Haptic: ON</span>
+          </button>
+          <button class="topbar-btn" id="btn-home" title="Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Home</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Game area -->
+      <div class="game-area-wrapper">
+        <div class="game-area" id="game-area">
+          <!-- Player names rendered around circle by JS -->
+          <!-- Rotator containing the arrow that spans across the board -->
+          <div class="spinner-rotator" id="spinner-rotator">
+            <svg class="spinner-arrow" id="spinner-arrow" viewBox="0 0 24 200" fill="none" preserveAspectRatio="none">
+              <polygon points="12,4 4,20 12,16 20,20" fill="#111"/>
+              <line x1="12" y1="16" x2="12" y2="196" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Pivot trigger on top -->
+          <div class="spinner-pivot" id="spinner-pivot">
+            <div class="spinner-dot"></div>
+          </div>
+
+          <!-- Result overlay (in-place, not popup) -->
+          <div class="result-overlay" id="result-overlay">
+            <div class="result-content" id="result-content">
+              <div class="result-type" id="result-type"></div>
+              <div class="result-taker" id="result-taker"></div>
+              <div class="result-giver" id="result-giver"></div>
+              <p class="result-tap">Tap to continue</p>
+            </div>
+          </div>
+          
+          <!-- Deciding State overlay -->
+          <div class="deciding-overlay hidden" id="deciding-overlay">
+            <div class="deciding-text" id="deciding-text">TRUTH</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spin hints (instead of button) -->
+      <div class="spin-hints">
+        <p class="spin-hint" id="spin-hint">Tap arrow to spin</p>
+        <p class="spin-hint hidden" id="spin-waiting">Waiting for host…</p>
+      </div>
+
+      <!-- Side controls (online only) -->
+      <div class="media-sidebar hidden" id="media-sidebar">
+        <button class="sidebar-btn" id="btn-mic" title="Toggle Microphone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <div class="speaking-indicator hidden" id="speaking-indicator"></div>
+        </button>
+        <button class="sidebar-btn" id="btn-camera" title="Toggle Camera">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== HISTORY PANEL (slide-in) ========== -->
+    <div class="panel-backdrop hidden" id="history-backdrop"></div>
+    <aside class="history-panel" id="history-panel">
+      <div class="panel-header">
+        <h2>History</h2>
+        <button class="panel-close" id="btn-close-history">&times;</button>
+      </div>
+      <div class="panel-body" id="history-list">
+        <p class="empty-msg" id="history-empty">No rounds played yet.</p>
+      </div>
+      <div class="panel-footer">
+        <button class="btn btn-outline btn-small" id="btn-clear-history">Clear History</button>
+      </div>
+    </aside>
+
+    <!-- ========== VIDEO GRID (online only) ========== -->
+    <div class="video-grid hidden" id="video-grid">
+      <!-- Dynamic video elements -->
+    </div>
+
+    <!-- ========== TOAST ========== -->
+    <div class="toast hidden" id="toast"></div>
+
+  </div>
+
+  <!-- PeerJS CDN -->
+  <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+  <!-- App Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
